@@ -11,6 +11,7 @@ This package is responsible for compiling the application's `response` JSON sche
 
 | `@fastify/fast-json-stringify-compiler` | `fast-json-stringify` | Supported `fastify` |
 |----------------------------------------:|----------------------:|--------------------:|
+|                                    v6.x |                  v8.x |                ^6.x |
 |                                    v5.x |                v6-7.x |                ^5.x |
 |                                    v4.x |                  v5.x |                ^5.x |
 |                                    v3.x |                  v4.x |                ^4.x |
