@@ -24,15 +24,16 @@ The `fast-json-stringify` configuration is the default one. You can check the de
 
 You can also override the default configuration by passing the [`serializerOpts`](https://fastify.dev/docs/latest/Reference/Server/#serializeropts) configuration to the Fastify instance.
 
-#### `objectMechanism: 'native'`
+#### `objectMechanism`
 
-`fast-json-stringify@7.3.0` added the [`objectMechanism`](https://github.com/fastify/fast-json-stringify/#object-mechanism) option.
-With `'native'`, the serializer projects the payload into schema-shaped objects and delegates to `JSON.stringify`, so on Node.js 25+ V8 stays on its fast path while the response schema is still applied (undeclared properties stripped, coercions and formats as usual). The output is identical to the default mechanism, and the option is a no-op on Node.js < 25.
+`fast-json-stringify@7.3.0` added the [`objectMechanism`](https://github.com/fastify/fast-json-stringify/#object-mechanism) option, and `'native'` is its default since `fast-json-stringify@8.0.0`.
+With `'native'`, the serializer projects the payload into schema-shaped objects and delegates to `JSON.stringify`, so on Node.js 25+ V8 stays on its fast path while the response schema is still applied (undeclared properties stripped, coercions and formats as usual). On Node.js 24 it is used only for the schemas where at least half of the values are strings; the other schemas keep the generated code.
+The output is identical to the one of `'default'`, the generated code that was the default up to `fast-json-stringify` v7. To keep it, set the option to `'default'`:
 
 ```js
 const app = fastify({
   serializerOpts: {
-    objectMechanism: 'native'
+    objectMechanism: 'default'
   }
 })
 ```
