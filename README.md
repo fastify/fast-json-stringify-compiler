@@ -22,7 +22,7 @@ This package is responsible for compiling the application's `response` JSON sche
 
 The `fast-json-stringify` configuration is the default one. You can check the default settings in the [`fast-json-stringify` option](https://github.com/fastify/fast-json-stringify/#options) documentation.
 
-You can also override the default configuration by passing the [`serializerOpts`](https://fastify.dev/docs/latest/Reference/Server/#serializeropts) configuration to the Fastify instance.
+You can also override the default configuration by passing the [`schemaController.serializerOptions`](https://fastify.dev/docs/latest/Reference/Server/#schemacontroller) configuration to the Fastify instance.
 
 #### `objectMechanism`
 
@@ -32,8 +32,10 @@ The output is identical to the one of `'default'`, the generated code that was t
 
 ```js
 const app = fastify({
-  serializerOpts: {
-    objectMechanism: 'default'
+  schemaController: {
+    serializerOptions: {
+      objectMechanism: 'default'
+    }
   }
 })
 ```

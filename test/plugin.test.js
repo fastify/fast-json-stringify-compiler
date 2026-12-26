@@ -40,10 +40,10 @@ test('fastify integration', async t => {
   const factory = FjsCompiler()
 
   const app = fastify({
-    serializerOpts: {
-      rounding: 'ceil'
-    },
     schemaController: {
+      serializerOptions: {
+        rounding: 'ceil'
+      },
       compilersFactory: {
         buildSerializer: factory
       }
