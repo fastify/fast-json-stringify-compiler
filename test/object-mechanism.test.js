@@ -39,10 +39,10 @@ for (const objectMechanism of ['native', 'default']) {
     const factory = FjsCompiler()
 
     const app = fastify({
-      serializerOpts: {
-        objectMechanism
-      },
       schemaController: {
+        serializerOptions: {
+          objectMechanism
+        },
         compilersFactory: {
           buildSerializer: factory
         }

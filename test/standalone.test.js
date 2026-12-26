@@ -176,16 +176,16 @@ test('standalone', async t => {
     t.assert.equal(res.payload, JSON.stringify({ lang: 'en' }))
   })
 
-  function buildApp (factory, serializerOpts) {
+  function buildApp (factory, serializerOptions) {
     const app = fastify({
       exposeHeadRoutes: false,
       jsonShorthand: false,
       schemaController: {
+        serializerOptions,
         compilersFactory: {
           buildSerializer: factory
         }
-      },
-      serializerOpts
+      }
     })
 
     app.addSchema({
