@@ -10,7 +10,7 @@
     "lint:fix": "eslint --fix",
     "unit": "c8 --100 node --test",
     "test": "npm run unit && npm run test:typescript",
-    "test:typescript": "tstyche"
+    "test:typescript": "tstyche --target \">=6.0 <8.0\""
   },
   "repository": {
     "type": "git",
@@ -58,7 +58,7 @@
     "fastify": "^6.0.0-alpha.6",
     "neostandard": "^0.13.0",
     "sanitize-filename": "^1.6.3",
-    "tstyche": "^7.1.0"
+    "tstyche": "^8.0.0"
   },
   "dependencies": {
     "fast-json-stringify": "^8.0.0"
